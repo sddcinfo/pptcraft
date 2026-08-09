@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+.venv/
+venv/
+
+# Generated theme assets (regenerate via `ppt-craft themes build`)
+src/ppt_craft/themes/*.pptx
+src/ppt_craft/themes/*.theme.json
+src/ppt_craft/static/taskpane/icon-*.png
+
+# HTTPS certs (rotate via `ppt-craft cert init`)
+certs/
+
+# OS
+.DS_Store
+
+# Claude Code shared bash-guard log dir
+.ai-hooks/
+
+# Generated wiki: commit wiki-site/ (content + scaffold); ignore build output.
+/wiki-site/node_modules/
+/wiki-site/dist/
+/wiki-site/.astro/
+
+# Local fleet-wiki auto-regen hook (installed by sddc repo wiki deploy).
+/.githooks/post-commit

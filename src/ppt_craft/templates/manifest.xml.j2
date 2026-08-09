@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+           xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+           xsi:type="TaskPaneApp">
+  <Id>{{ manifest_id }}</Id>
+  <Version>{{ version }}</Version>
+  <ProviderName>sddc.info</ProviderName>
+  <DefaultLocale>en-GB</DefaultLocale>
+  <DisplayName DefaultValue="Claude (local Qwen)"/>
+  <Description DefaultValue="Local Claude-style PowerPoint add-in powered by GB10 Qwen3.6"/>
+  <IconUrl DefaultValue="{{ base_url }}/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="{{ base_url }}/icon-80.png"/>
+  <Hosts>
+    <Host Name="Presentation"/>
+  </Hosts>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="{{ base_url }}/taskpane.html"/>
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+  <Requirements>
+    <Sets DefaultMinVersion="1.8">
+      <Set Name="PowerPointApi" MinVersion="1.8"/>
+      <Set Name="SharedRuntime" MinVersion="1.1"/>
+    </Sets>
+  </Requirements>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Requirements>
+      <Sets DefaultMinVersion="1.8">
+        <Set Name="PowerPointApi" MinVersion="1.8"/>
+        <Set Name="SharedRuntime" MinVersion="1.1"/>
+      </Sets>
+    </Requirements>
+    <Hosts>
+      <Host xsi:type="Presentation">
+        <Runtimes>
+          <Runtime resid="sddc.SharedRuntime.Url" lifetime="long"/>
+        </Runtimes>
+        <DesktopFormFactor>
+          <GetStarted>
+            <Title resid="sddc.GetStarted.Title"/>
+            <Description resid="sddc.GetStarted.Description"/>
+            <LearnMoreUrl resid="sddc.LearnMore.Url"/>
+          </GetStarted>
+          <ExtensionPoint xsi:type="PrimaryCommandSurface">
+            <OfficeTab id="TabHome">
+              <Group id="sddcGroup">
+                <Label resid="sddc.GroupLabel"/>
+                <Icon>
+                  <bt:Image size="16" resid="sddc.Icon16"/>
+                  <bt:Image size="32" resid="sddc.Icon32"/>
+                  <bt:Image size="80" resid="sddc.Icon80"/>
+                </Icon>
+                <Control xsi:type="Button" id="sddcOpenTaskpane">
+                  <Label resid="sddc.OpenLabel"/>
+                  <Supertip>
+                    <Title resid="sddc.OpenLabel"/>
+                    <Description resid="sddc.OpenLabel.Tooltip"/>
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="sddc.Icon16"/>
+                    <bt:Image size="32" resid="sddc.Icon32"/>
+                    <bt:Image size="80" resid="sddc.Icon80"/>
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <TaskpaneId>sddcTaskpane</TaskpaneId>
+                    <SourceLocation resid="sddc.Taskpane.Url"/>
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="sddc.Icon16" DefaultValue="{{ base_url }}/icon-16.png"/>
+        <bt:Image id="sddc.Icon32" DefaultValue="{{ base_url }}/icon-32.png"/>
+        <bt:Image id="sddc.Icon80" DefaultValue="{{ base_url }}/icon-80.png"/>
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="sddc.Taskpane.Url" DefaultValue="{{ base_url }}/taskpane.html"/>
+        <bt:Url id="sddc.SharedRuntime.Url" DefaultValue="{{ base_url }}/taskpane.html"/>
+        <bt:Url id="sddc.LearnMore.Url" DefaultValue="{{ base_url }}/learn"/>
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="sddc.GroupLabel" DefaultValue="sddc"/>
+        <bt:String id="sddc.OpenLabel" DefaultValue="Claude"/>
+        <bt:String id="sddc.GetStarted.Title" DefaultValue="Local Claude is ready"/>
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="sddc.OpenLabel.Tooltip" DefaultValue="Open the local-Qwen taskpane"/>
+        <bt:String id="sddc.GetStarted.Description" DefaultValue="Type your intent in the taskpane to begin."/>
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>

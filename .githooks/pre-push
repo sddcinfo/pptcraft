@@ -1,0 +1,12 @@
+#!/bin/sh
+# Pre-push gate. Enabled per-clone via `git config core.hooksPath .githooks`.
+#
+# Must-have: enforce the house 1000-line file ceiling (vendored, stdlib-only)
+# so an oversized code file is caught BEFORE the push reaches a reviewer. The
+# repo's pytest suite also covers this via tests/test_file_ceiling.py, so we run
+# the suite too (it is fast) to keep the push gate in parity with local pytest.
+# Bypass only in a genuine emergency with `git push --no-verify`.
+set -e
+root="$(git rev-parse --show-toplevel)"
+python3 "${root}/tools/check_file_ceiling.py" "${root}"
+exec python3 -m pytest -q "${root}/tests"

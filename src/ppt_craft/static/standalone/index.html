@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-GB" data-theme="auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ppt-craft</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">C</span>
+      <span class="brand-name">ppt-craft</span>
+      <span class="brand-tag">local Qwen3.6 · GB10</span>
+    </div>
+    <div class="topbar-right">
+      <label class="theme-picker">
+        <span class="picker-label">theme</span>
+        <select id="theme-select">
+          <option value="corporate" selected>corporate</option>
+          <option value="dark-tech">dark-tech</option>
+          <option value="minimal">minimal</option>
+        </select>
+      </label>
+      <button id="btn-history" class="ghost">History</button>
+      <button id="btn-new" class="ghost">New deck</button>
+      <button id="btn-download" class="primary" disabled>Download .pptx</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- Left: agentic chat panel -->
+    <section class="chat-panel">
+      <div id="status" class="status">
+        <span id="status-dot" class="dot pending"></span>
+        <span id="status-text">connecting…</span>
+      </div>
+      <div id="transcript" class="transcript" aria-live="polite"></div>
+      <form id="chat-form" class="chat-input">
+        <textarea
+          id="chat-text"
+          rows="3"
+          placeholder="ask Claude to build a deck - e.g. '8-slide internal review of GB10 Q2 capacity for engineering directors'"
+        ></textarea>
+        <div class="chat-actions">
+          <span id="chat-mode" class="muted small">draft mode</span>
+          <button type="submit" id="btn-send" class="primary">Send</button>
+          <button type="button" id="btn-stop" class="primary stop hidden">Stop</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Right: deck workspace -->
+    <section class="workspace">
+      <div id="storyline-card" class="card hidden">
+        <div class="card-head">
+          <h3>storyline</h3>
+          <span id="storyline-meta" class="muted small"></span>
+        </div>
+        <ol id="storyline-list" class="storyline"></ol>
+        <div id="storyline-actions" class="storyline-actions">
+          <button id="btn-approve" class="primary">Approve & build</button>
+          <button id="btn-refine" class="ghost">Refine - type changes in chat</button>
+          <button id="btn-discard" class="ghost">Discard</button>
+        </div>
+      </div>
+
+      <div id="grid-card" class="card hidden">
+        <div class="card-head">
+          <h3>slides</h3>
+          <span id="grid-meta" class="muted small">building…</span>
+        </div>
+        <div id="slide-grid" class="slide-grid"></div>
+      </div>
+
+      <div id="zoom-card" class="card hidden">
+        <div class="card-head">
+          <h3>preview</h3>
+          <button id="btn-clear-selection" class="ghost small">deselect</button>
+        </div>
+        <div id="zoom-wrap" class="zoom-wrap">
+          <img id="zoom-img" alt="selected slide preview">
+        </div>
+        <p id="zoom-caption" class="muted small"></p>
+      </div>
+
+      <div id="empty-state" class="empty-state">
+        <div class="empty-glyph">✎</div>
+        <p>Tell Claude what to build. I'll propose a storyline, then build slides one at a time.</p>
+        <p class="muted small">PPTX downloads at any point. Click any slide to edit it.</p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

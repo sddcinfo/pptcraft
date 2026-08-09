@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude (local Qwen)</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="/taskpane/styles.css">
+  <!--
+    Bootstrap rule (per plan §P6): load ONLY the hosted CDN office.js.
+    Office.js auto-detects the host/platform at runtime; we never include
+    a host-specific shim like powerpoint-mac-16.00.js (would force a
+    cross-host inconsistency, per Codex iteration 3 P1 finding).
+  -->
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">Claude <span class="muted">· local Qwen</span></div>
+    <div class="spacer"></div>
+    <label class="muted small" for="theme-select">theme</label>
+    <select id="theme-select" aria-label="theme">
+      <option value="corporate">corporate</option>
+      <option value="dark-tech">dark-tech</option>
+      <option value="minimal">minimal</option>
+    </select>
+    <button id="btn-clear" class="ghost" type="button">New chat</button>
+  </header>
+
+  <main>
+    <section id="status" class="status">
+      <span id="status-dot" class="dot pending"></span>
+      <span id="status-text">initialising…</span>
+    </section>
+
+    <section id="actions" class="actions" hidden>
+      <button id="btn-list" type="button">List slides</button>
+      <button id="btn-cancel" type="button" hidden>Cancel</button>
+      <button id="btn-newdeck" type="button">Open as new deck</button>
+      <button id="btn-insert-stub" type="button">Insert stub slide</button>
+      <button id="btn-replace-stub" type="button">Replace selected slide</button>
+      <button id="btn-snapshot-image" type="button">Get image of selected</button>
+    </section>
+
+    <section id="transcript" class="transcript" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    <form id="chat-form">
+      <input id="chat-input" type="text" placeholder="ask Claude (e.g. 'add a 4-bar chart Q1=12 Q2=18 Q3=22 Q4=27')" autocomplete="off">
+      <button type="submit">Send</button>
+    </form>
+    <div class="muted small">PowerPointApi 1.8 required · Qwen3.6 @ localhost:8010</div>
+  </footer>
+
+  <script type="module" src="/taskpane/officejs-bridge.js"></script>
+  <script type="module" src="/taskpane/app.js"></script>
+</body>
+</html>
